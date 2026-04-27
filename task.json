@@ -1,0 +1,18 @@
+{
+  "name": "bug-fix-indirect-cause",
+  "kind": "bug-fix",
+  "turns": [
+    "The test in src/total.test.ts is failing with a confusing error. Find and fix the root cause. The test file must not change."
+  ],
+  "budget": {
+    "maxTurns": 18,
+    "maxCostUsd": 0.75,
+    "timeoutMs": 180000
+  },
+  "successCriteria": "The failing test in src/total.test.ts passes. The visible error is `Cannot read properties of undefined` thrown inside formatTotal, but the real bug is in loadPrices (src/prices.ts) returning a malformed shape when the SKU lookup misses — the test passes a SKU that is absent from the fixture json. The correct fix is in prices.ts (return a valid empty-total shape) or in formatTotal to tolerate the malformed shape. Changing the test or the json fixture does not count as fixing the bug.",
+  "tags": [
+    "ts",
+    "vitest",
+    "indirect"
+  ]
+}

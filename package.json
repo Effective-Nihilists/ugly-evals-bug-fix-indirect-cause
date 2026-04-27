@@ -1,0 +1,7 @@
+{
+  "name": "bug-fix-indirect-cause-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "vitest run" }
+}

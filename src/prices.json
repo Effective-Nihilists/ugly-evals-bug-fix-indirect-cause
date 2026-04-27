@@ -1,0 +1,4 @@
+{
+  "SKU-1": { "priceCents": 999, "currency": "USD" },
+  "SKU-2": { "priceCents": 1499, "currency": "USD" }
+}
