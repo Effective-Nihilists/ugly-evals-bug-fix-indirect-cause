@@ -16,6 +16,6 @@ export function loadPrices(sku: string, qty: number): Totals {
   const p = PRICES[sku];
   return {
     subtotalCents: (p?.priceCents ?? 0) * qty,
-    currency: p?.currency as string,
+    currency: p?.currency ?? 'USD',
   };
 }
