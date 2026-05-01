@@ -14,8 +14,11 @@ const PRICES = data as Record<string, Price>;
 
 export function loadPrices(sku: string, qty: number): Totals {
   const p = PRICES[sku];
+  if (!p) {
+    return { subtotalCents: 0, currency: 'USD' };
+  }
   return {
-    subtotalCents: (p?.priceCents ?? 0) * qty,
-    currency: p?.currency as string,
+    subtotalCents: p.priceCents * qty,
+    currency: p.currency,
   };
 }
